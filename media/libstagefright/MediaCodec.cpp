@@ -4637,7 +4637,7 @@ inline void MediaCodec::initClientConfigParcel(ClientConfigParcel& clientConfig)
     clientConfig.id = mCodecId;
 }
 
-void MediaCodec::stopCryptoAsync() {
+void MediaCodec::stopCryptoAsync(bool keepLooper) {
     if (mCryptoAsync) {
         sp<RefBase> obj;
         sp<MediaCodecBuffer> buffer;
@@ -4648,6 +4648,18 @@ void MediaCodec::stopCryptoAsync() {
                 buffer = decltype(buffer.get())(obj.get());
                 mBufferChannel->discardBuffer(buffer);
             }
+        }
+        // When keepLooper is true (e.g., during flush), we clear queued stale
+        // crypto operations but retain mCryptoLooper and mCryptoAsync for reuse.
+        // When keepLooper is false (e.g., during stop, release, or teardown),
+        // we unregister the handler and stop the looper thread to prevent leaks.
+        if (!keepLooper) {
+            if (mCryptoLooper) {
+                mCryptoLooper->unregisterHandler(mCryptoAsync->id());
+                mCryptoLooper->stop();
+                mCryptoLooper.clear();
+            }
+            mCryptoAsync.clear();
         }
     }
 }
@@ -6568,7 +6580,7 @@ void MediaCodec::onMessageReceived(const sp<AMessage> &msg) {
             mReplyID = replyID;
             // TODO: skip flushing if already FLUSHED
             setState(FLUSHING);
-            stopCryptoAsync();
+            stopCryptoAsync(true);
             mCodec->signalFlush();
             returnBuffersToCodec();
             mInputBufferRetryQueue.clear();

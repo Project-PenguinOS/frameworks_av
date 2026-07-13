@@ -769,7 +769,7 @@ private:
 
     void onReleaseCrypto(const sp<AMessage>& msg);
 
-    void stopCryptoAsync();
+    void stopCryptoAsync(bool keepLooper = false);
 
     // managing time-of-flight aka latency
     typedef struct {
