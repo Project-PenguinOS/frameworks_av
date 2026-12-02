@@ -2983,6 +2983,11 @@ static const effect_uuid_t SL_IID_DAP_SW_ = // 9d4921da-8225-4f29-aefa-39537a04b
 { 0x9d4921da, 0x8225, 0x4f29, 0xaefa, {0x39, 0x53, 0x7a, 0x04, 0xbc, 0xaa} };
 const effect_uuid_t * const SL_IID_DAP_SW = &SL_IID_DAP_SW_;
 
+// OPlus AudioX (O-Reality)
+static const effect_uuid_t SL_IID_OPLUS_AUDIOX_ = // 41f6c0f4-5d8f-11ec-bf63-0242ac130002
+{ 0x41f6c0f4, 0x5d8f, 0x11ec, 0xbf63, {0x02, 0x42, 0xac, 0x13, 0x00, 0x02} };
+const effect_uuid_t * const SL_IID_OPLUS_AUDIOX = &SL_IID_OPLUS_AUDIOX_;
+
 /* static */
 bool EffectChain::isEffectEligibleForBtNrecSuspend_l(const effect_uuid_t* type) {
     // Only NS and AEC are suspended when BtNRec is off
@@ -3004,6 +3009,7 @@ bool EffectChain::isEffectEligibleForSuspend(const effect_descriptor_t& desc)
           (memcmp(&desc.type, SL_IID_VOLUME, sizeof(effect_uuid_t)) == 0) ||
           (memcmp(&desc.type, SL_IID_DAP, sizeof(effect_uuid_t)) == 0) ||
           (memcmp(&desc.type, SL_IID_DAP_SW, sizeof(effect_uuid_t)) == 0) ||
+          (memcmp(&desc.type, SL_IID_OPLUS_AUDIOX, sizeof(effect_uuid_t)) == 0) ||
           (memcmp(&desc.type, SL_IID_DYNAMICSPROCESSING, sizeof(effect_uuid_t)) == 0)))) {
         return false;
     }
