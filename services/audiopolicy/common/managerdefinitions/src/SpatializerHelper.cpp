@@ -63,7 +63,7 @@ bool SpatializerHelper::isStereoSpatializationFeatureEnabled(DeviceTypeSet devic
     if (property_get_bool("ro.audio.stereo_spatialization_enabled", false)) {
         return true;
     }
-    // Set at runtime by AudioService from the "Spatialize stereo audio" switch.
+    // Set at runtime by DeviceSettings from its "Spatialize stereo audio" switch.
     if (property_get_bool("persist.audio.stereo_spatialization", false)) {
         return true;
     }
