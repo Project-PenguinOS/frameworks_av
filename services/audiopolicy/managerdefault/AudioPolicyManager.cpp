@@ -2197,7 +2197,14 @@ audio_io_handle_t AudioPolicyManager::getOutputForDevices(
     * Issue is fixed by updating output flag to AUDIO_OUTPUT_FLAG_FAST when there is
     * a non-music stream playback on WFD, so primary output is not reused for ringtone.
     */
-    if (property_get_bool("vendor.audio.afe.proxy.enabled", true /* default_value */)) {
+#ifdef DISABLE_QTI_HOOKS
+    // TARGET_DISABLE_QTI_HOOKS: QTI vendor prop is not readable on this SoC, use its default
+    const bool afeProxyEnabled = true;
+#else
+    const bool afeProxyEnabled =
+            property_get_bool("vendor.audio.afe.proxy.enabled", true /* default_value */);
+#endif
+    if (afeProxyEnabled) {
         DeviceTypeSet availableOutputDeviceTypes = mAvailableOutputDevices.types();
         if ((deviceTypesToBitMask(availableOutputDeviceTypes) & AUDIO_DEVICE_OUT_PROXY)
               && (stream != AUDIO_STREAM_MUSIC)) {
