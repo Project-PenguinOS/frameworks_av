@@ -12,6 +12,7 @@ cc_library_shared {
     name: "libaudiopolicymanagerdefault",
 
     defaults: [
+        "disable_qti_hooks_defaults",
         "latest_android_media_audio_common_types_cpp_shared",
     ],
 
